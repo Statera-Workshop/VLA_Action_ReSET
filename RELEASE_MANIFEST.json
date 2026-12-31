@@ -1,9 +1,9 @@
 {
   "assets": [
     {
-      "file": "va_reset_model.pth",
-      "run": "va_reset",
-      "sha256": "c1aa1886567935cb1ce3d4bfaba0c5bcc58ca16547b9ff060406dd15823d425f",
+      "file": "va_reset_v2_model.pth",
+      "run": "va_reset_v2",
+      "sha256": "34216a48038eb9c1c8ab8c9546ac4978df29a378e3a0c5ac87191b57f8828b7f",
       "mb": 136.0
     }
   ]

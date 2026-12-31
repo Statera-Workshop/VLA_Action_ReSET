@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| ReSET | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.015 | 0 / 1 |
+| ReSET | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.145 | 0 / 1 |
 
 ## Method
 
@@ -26,7 +26,7 @@ Value: closed-loop success rate (right block released on the right plate within 
 
 | seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
 |---|---|---|---|---|---|---|
-| 777 | `va_reset` | 0.015 | 0.000 | 0.200 | 1.580 -> 0.115 | fail(below_min) |
+| 777 | `va_reset_v2` | 0.145 | 0.000 | 0.200 | 1.574 -> 0.108 | fail(below_min) |
 
 ![training loss](curve.png)
 
@@ -34,24 +34,32 @@ Value: closed-loop success rate (right block released on the right plate within 
 
 | key | value |
 |---|---|
-| trained_params | 33970955 |
+| trained_params | 33972875 |
 | base | SmolVLM-256M-Instruct (first 12 language layers, frozen) + flow-matching expert |
 | bs | 32 |
 | demos | 6000 |
 | simple_reference | 0.0 |
 | train_min | 15.0 |
-| reduction_policy_share | 0.1775 |
-| peak_vram_gb | 2.68 |
+| reduction_policy_share | 0.287 |
+| peak_vram_gb | 2.69 |
 
 </details>
 
 One synthetic task with simple graphics and idealised gripping. This says nothing about LIBERO, SimplerEnv or real robots, and speed-ups claimed in the paper were not measured.
 
+## Earlier version (kept)
+
+First version: an error of ours. The score network was trained to hand over to the task policy as soon as the other block was LIFTED, so the block was dropped again; even perfect policies fail in at least half of the scenes with this rule. Version 2 hands over after the block has been put down, and the score network also sees the gripper state.
+
+| seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
+|---|---|---|---|---|---|---|
+| 777 | `va_reset` | 0.015 | 0.000 | 0.200 | 1.580 -> 0.115 | fail(below_min) |
+
 ## Known failures - challengers welcome
 
 **This method did not pass the S rule here (seed 777).** The failed runs are published as they are:
 
-- seed 777 (`va_reset`): fail(below_min) - 0.014999999664723873 < 0.2
+- seed 777 (`va_reset_v2`): fail(below_min) - 0.14499999582767487 < 0.2
 
 If you can make it pass on the same data and budget, please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files.
 
@@ -59,14 +67,14 @@ S rule: completed; mean training loss of the last 10 % of the steps <= 0.8 x the
 
 ## Weights
 
-Release v1.0: `va_reset_model.pth` (136.0 MB), SHA-256 `c1aa1886567935cb1ce3d4bfaba0c5bcc58ca16547b9ff060406dd15823d425f`.
+Release v1.0: `va_reset_v2_model.pth` (136.0 MB), SHA-256 `34216a48038eb9c1c8ab8c9546ac4978df29a378e3a0c5ac87191b57f8828b7f`.
 
 ## Reproduce
 
 ```bash
 export P2_ROOT=$PWD/work && mkdir -p $P2_ROOT/datasets   # put the data named above in $P2_ROOT/datasets
 cd code
-P2_SEED=777 python p11_vla.py --model reset --name va_reset
+P2_SEED=777 python p11_vla.py --model reset --name va_reset_v2
 python s_table.py
 ```
 
