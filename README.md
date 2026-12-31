@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| ReSET | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.145 | 1 / 3 |
+| ReSET | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.145 | 3 / 5 |
 
 ## Method
 
@@ -29,8 +29,10 @@ Value: closed-loop success rate (right block released on the right plate within 
 | 777 | `va_reset_v2` | 0.145 | 0.000 | 0.200 | 1.574 -> 0.108 | fail(below_min) |
 | 778 | `va_reset_v2_s778` | 0.365 | 0.000 | 0.200 | 1.500 -> 0.043 | pass |
 | 779 | `va_reset_v2_s779` | 0.075 | 0.000 | 0.200 | 1.719 -> 0.109 | fail(below_min) |
+| 780 | `va_reset_v2_s780` | 0.405 | 0.000 | 0.200 | 1.361 -> 0.041 | pass |
+| 781 | `va_reset_v2_s781` | 0.335 | 0.000 | 0.200 | 1.468 -> 0.046 | pass |
 
-All 3 finished seeds: mean 0.195, range 0.075 - 0.365 (failed runs included).
+All 5 finished seeds: mean 0.265, range 0.075 - 0.405 (failed runs included).
 
 ![training loss](curve.png)
 
