@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| ReSET | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.145 | 0 / 1 |
+| ReSET | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.145 | 1 / 3 |
 
 ## Method
 
@@ -27,6 +27,10 @@ Value: closed-loop success rate (right block released on the right plate within 
 | seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
 |---|---|---|---|---|---|---|
 | 777 | `va_reset_v2` | 0.145 | 0.000 | 0.200 | 1.574 -> 0.108 | fail(below_min) |
+| 778 | `va_reset_v2_s778` | 0.365 | 0.000 | 0.200 | 1.500 -> 0.043 | pass |
+| 779 | `va_reset_v2_s779` | 0.075 | 0.000 | 0.200 | 1.719 -> 0.109 | fail(below_min) |
+
+All 3 finished seeds: mean 0.195, range 0.075 - 0.365 (failed runs included).
 
 ![training loss](curve.png)
 
@@ -60,6 +64,7 @@ First version: an error of ours. The score network was trained to hand over to t
 **This method did not pass the S rule here (seed 777).** The failed runs are published as they are:
 
 - seed 777 (`va_reset_v2`): fail(below_min) - 0.14499999582767487 < 0.2
+- seed 779 (`va_reset_v2_s779`): fail(below_min) - 0.07499999552965164 < 0.2
 
 If you can make it pass on the same data and budget, please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files.
 
